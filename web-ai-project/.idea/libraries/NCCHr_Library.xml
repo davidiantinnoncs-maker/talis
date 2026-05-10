@@ -1,0 +1,17 @@
+<component name="libraryTable">
+  <library name="NCCHr_Library">
+    <CLASSES>
+      <root url="file://$PROJECT_DIR$/../../../../../yonyou/2005/home/hotwebs/ncchr/WEB-INF/classes" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/hotwebs/ncchr/WEB-INF/lib/byte-buddy-1.8.12.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/hotwebs/ncchr/WEB-INF/lib/commons-pool2-2.4.3.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/hotwebs/ncchr/WEB-INF/lib/poi-4.0.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/hotwebs/ncchr/WEB-INF/lib/poi-ooxml-4.0.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/hotwebs/ncchr/WEB-INF/lib/poi-ooxml-schemas-4.0.1.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/hotwebs/ncchr/WEB-INF/lib/xmlbeans-3.0.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/../../../../../yonyou/2005/home/hotwebs/ncchr/WEB-INF/classes" />
+    </SOURCES>
+  </library>
+</component>

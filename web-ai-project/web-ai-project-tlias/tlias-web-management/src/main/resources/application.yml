@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: tlias-web-management
+  # 配置数据库的连接信息
+  datasource:
+    url: jdbc:mysql://localhost:3306/tlias?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+  servlet:  # 修复位置
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+  # JSON格式化配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      fail-on-empty-beans: false
+  # 确保能处理各种媒体类型
+  mvc:
+    dispatch-trace-request: true
+    dispatch-options-request: true
+
+# Mybatis的相关配置
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 开启驼峰命名映射开关
+    map-underscore-to-camel-case: true
+# 配置事务管理日志级别
+logging:
+    level:
+      org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+# 阿里云OSS配置
+aliyun:
+  oss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    bucketName: zzy-javawebai
+    region: cn-beijing

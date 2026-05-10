@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itheima.mapper.StudentMapper">
+    <update id="updateByStudentId">
+        update student set
+        <if test="name !=null">
+            name=#{name},
+        </if>
+        <if test="no !=null">
+            no=#{no},
+        </if>
+        <if test="gender !=null">
+            gender=#{gender},
+        </if>
+        <if test="phone !=null">
+            phone=#{phone},
+        </if>
+        <if test="idCard !=null">
+            id_card=#{idCard},
+        </if>
+        <if test="isCollege !=null">
+            is_college=#{isCollege},
+        </if>
+        <if test="address !=null">
+            address=#{address},
+        </if>
+        <if test="degree !=null">
+            degree=#{degree},
+        </if>
+        <if test="graduationDate !=null">
+            graduation_date=#{graduationDate},
+        </if>
+        <if test="clazzId !=null">
+            clazz_id=#{clazzId},
+        </if>
+        <if test="updateTime !=null">
+            update_time=#{updateTime}
+        </if>
+        where id=#{id}
+    </update>
+    <update id="updateViolation">
+        update student set
+                           violation_score=violation_score+#{score} ,
+                           violation_count=violation_count+1
+                       where id=#{id}
+    </update>
+
+    <delete id="deleteByIds">
+    delete from student where id in
+                        <foreach collection="ids" item="id" separator="," open="(" close=")">
+                        #{id}
+                        </foreach>
+    </delete>
+
+    <!--学生分页查询-->
+    <select id="page" resultType="com.itheima.pojo.Student">
+    select s.*,c.name clazzName from student s left join clazz c on s.clazz_id=c.id
+    <where>
+        <if test="name != null and name != ''">
+            and s.name like concat('%', #{name}, '%')
+        </if>
+        <if test="degree != null and degree != ''">
+            and s.degree = #{degree}
+        </if>
+        <if test="clazzId != null">
+            and s.clazz_id = #{clazzId}
+        </if>
+    </where>
+    order by s.update_time desc
+    </select>
+    <select id="getById" resultType="com.itheima.pojo.Student">
+      select s.*,c.name clazzName from student s left join clazz c on s.clazz_id=c.id
+      where s.id=#{id}
+    </select>
+    <select id="countStudentDegreeData" resultType="java.util.Map">
+        select
+            (case when degree=1 then '本科'
+                  when degree=2 then '专科'
+                  when degree=3 then '高中'
+                  when degree=4 then '初中'
+                  when degree=5 then '小学'
+                  else '其他' end )degree,
+            count(*) num from student group by degree order by min(degree)
+    </select>
+    <select id="countStudentCountData" resultType="java.util.Map">
+        select c.name clazzName,count(*) num from student s left join clazz c on s.clazz_id=c.id group by c.name
+    </select>
+</mapper>

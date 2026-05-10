@@ -1,0 +1,24 @@
+<component name="libraryTable">
+  <library name="Middleware_Library">
+    <CLASSES>
+      <root url="file://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/classes" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/comp.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/core.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/ecj-4.13.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/fwejb.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/j2ee.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/javaee.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/jdmkrt.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/jmx.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/jstl.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/mw.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/standard.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/starter.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/tcsrc.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/../../../../../yonyou/2005/home/middleware/classes" />
+    </SOURCES>
+  </library>
+</component>

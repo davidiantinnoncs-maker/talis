@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Framework_Library">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/framework/codegen.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/framework/ejbgenerator.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/framework/sync.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

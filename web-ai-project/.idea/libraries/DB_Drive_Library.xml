@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="DB_Drive_Library">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/../../../../../yonyou/2005/home/driver/sqlserver_2008/sqljdbc4.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

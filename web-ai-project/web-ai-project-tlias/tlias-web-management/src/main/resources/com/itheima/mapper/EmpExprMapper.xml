@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itheima.mapper.EmpExprMapper">
+    <!--批量插入员工和 Experience 关系-->
+    <!--foreach:
+                collection:遍历的集合
+                item:遍历出来的元素的名称
+                separator:分隔符
+    -->
+    <insert id="insertBatch">
+        insert into emp_expr(emp_id,begin,end,company,job) values
+        <foreach collection="exprList" item="expr" separator=",">
+            (#{expr.empId},#{expr.begin},#{expr.end},#{expr.company},#{expr.job})
+        </foreach>
+    </insert>
+
+    <!--根据员工ID批量删除员工工作经历信息-->
+    <delete id="deleteByEmpIds">
+        delete from emp_expr where emp_id in
+               <foreach collection="empids" item="empId" separator="," open="(" close=")">
+                   #{empId}
+               </foreach>
+
+    </delete>
+
+</mapper>
