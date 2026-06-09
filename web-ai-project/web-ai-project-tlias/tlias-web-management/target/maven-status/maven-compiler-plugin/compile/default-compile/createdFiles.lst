@@ -6,6 +6,7 @@ com\itheima\service\impl\ReportServiceImpl.class
 com\itheima\service\impl\LogsServiceImpl.class
 com\itheima\filter\DemoFilter.class
 com\itheima\service\impl\EmpServiceImpl.class
+com\itheima\controller\ResetPasswordController.class
 com\itheima\service\StudentLogService.class
 com\itheima\controller\DeptController.class
 com\itheima\service\EmpService.class

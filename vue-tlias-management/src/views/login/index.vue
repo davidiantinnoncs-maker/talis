@@ -25,13 +25,14 @@
     loginForm.value.username = ''
     loginForm.value.password = ''
   }
+
 </script>
 
 <template>
   <div id="container">
     <div class="login-form">
       <el-form label-width="80px">
-        <p class="title">Tlias智能学习辅助系统</p>
+        <p class="title">小学生信息管理辅助系统</p>
         <el-form-item label="用户名" prop="username">
           <el-input v-model="loginForm.username" placeholder="请输入用户名"></el-input>
         </el-form-item>
@@ -44,6 +45,12 @@
           <el-button class="button" type="primary" @click="login">登 录</el-button>
           <el-button class="button" type="info" @click="clear">重 置</el-button>
         </el-form-item>
+
+        <div class="register-link">
+          <el-link type="primary" @click="router.push('/emp-register')">立即注册</el-link>
+          <el-link type="primary" @click="router.push('/reset-password')" style="margin-left: 20px;">忘记密码</el-link>
+        </div>
+
       </el-form>
     </div>
   </div>
@@ -80,4 +87,10 @@
   margin-top: 30px;
   width: 120px;
 }
+
+.register-link {
+  text-align: center;
+  margin-top: 15px;
+}
+
 </style>

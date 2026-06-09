@@ -27,4 +27,19 @@ public class LoginController {
             return Result.error("用户名或密码错误");
         }
     }
+
+    /**
+     * 员工注册
+     */
+    @PostMapping("/emp/register")
+    public Result register(@RequestBody Emp emp) {
+        log.info("员工注册，数据：{}", emp);
+        try {
+            empservice.register(emp);
+            return Result.success();
+        } catch (Exception e) {
+            log.error("注册失败：{}", e.getMessage());
+            return Result.error(e.getMessage());
+        }
+    }
 }

@@ -221,7 +221,7 @@ const deleteById = async(id) =>{
     <el-form-item label="班级姓名">
       <el-input v-model="searchClazz.name" placeholder="请输入班级姓名" clearable />
     </el-form-item>
-    <el-form-item label="入职时间">
+    <el-form-item label="班级开课时间">
       <el-date-picker
         v-model="searchClazz.date"
         type="daterange"

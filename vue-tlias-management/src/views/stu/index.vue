@@ -356,7 +356,6 @@ const saveViolation = async () => {
     </el-table-column>
     <el-table-column prop="violationCount" label="违纪次数" width="85" align="center"/>
     <el-table-column prop="violationScore" label="违纪扣分" width="85" align="center"/>
-    <el-table-column prop="updateTime" label="最后操作时间" width="160" align="center"/>
     <el-table-column label="操作" align="center">
       <template #default="scope">
           <el-button type="primary" size="small" @click="edit(scope.row.id)">

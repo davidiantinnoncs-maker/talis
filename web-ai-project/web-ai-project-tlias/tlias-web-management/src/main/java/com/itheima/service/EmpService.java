@@ -53,7 +53,21 @@ public interface EmpService {
      */
     LoginInfo login(Emp emp);
 
-    // 修改密码
+    // 修改密码（不需要原密码）
+    void updatePassword(Integer id, String newPassword);
 
-    void updatePassword(Integer id, String oldPassword, String newPassword);
+    /**
+     * 员工注册
+     * @param emp
+     */
+    void register(Emp emp) throws Exception;
+
+    /**
+     * 重置密码（登录前），通过用户名+姓名验证后重置
+     * @param username 用户名
+     * @param name 姓名
+     * @param newPassword 新密码
+     * @return 错误信息，null 表示成功
+     */
+    String resetPassword(String username, String name, String newPassword);
 }

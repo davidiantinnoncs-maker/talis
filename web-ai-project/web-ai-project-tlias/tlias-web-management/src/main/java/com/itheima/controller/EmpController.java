@@ -96,14 +96,14 @@ public class EmpController {
         return Result.success(empList);
     }
     /**
-     * 修改员工密码
+     * 修改员工密码（不需要原密码）
      */
     @PutMapping("/changePassword/{id}")
     public Result updatePassword(@PathVariable Integer id,
                                  @RequestBody PasswordUpdateRequest request) {
         try {
             log.info("修改密码，用户ID: {}, 请求参数: {}", id, request);
-            empService.updatePassword(id, request.getOldPassword(), request.getNewPassword());
+            empService.updatePassword(id, request.getNewPassword());
             log.info("密码修改成功，用户ID: {}", id);
             return Result.success();
         } catch (Exception e) {

@@ -16,15 +16,11 @@ const passwordFormRef = ref()
 
 
 const passwordForm = reactive({
-  oldPassword: '',
   newPassword: '',
   confirmPassword: ''
 })
 
 const rules = {
-  oldPassword: [
-    { required: true, message: '请输入原密码', trigger: 'blur' }
-  ],
   newPassword: [
     { required: true, message: '请输入新密码', trigger: 'blur' },
     { min: 6, message: '密码长度至少6位', trigger: 'blur' }
@@ -54,20 +50,14 @@ const submitForm = async () => {
         const empId = route.params.id
         await updatePasswordApi(
           empId,
-          passwordForm.oldPassword,
           passwordForm.newPassword
         )
         ElMessage.success('密码修改成功')
         //重定向到登录页面
         router.push('/login')
       } catch (error) {
-        // 处理原密码错误的情况
-        if (error.response && error.response.data && error.response.data.code !== undefined) {
-          if (error.response.data.code) { // 假设后端返回code=1表示原密码错误
-            ElMessage.error('原密码错误')
-          } else {
-            ElMessage.error(error.response.data.msg || '密码修改失败')
-          }
+        if (error.response && error.response.data) {
+          ElMessage.error(error.response.data.msg || '密码修改失败')
         } else {
           ElMessage.error(error.message || '密码修改失败')
         }
@@ -96,14 +86,6 @@ const resetForm = () => {
         ref="passwordFormRef"
         label-width="100px"
       >
-        <el-form-item label="原密码" prop="oldPassword">
-          <el-input 
-            v-model="passwordForm.oldPassword" 
-            type="password" 
-            show-password
-          />
-        </el-form-item>
-        
         <el-form-item label="新密码" prop="newPassword">
           <el-input 
             v-model="passwordForm.newPassword" 

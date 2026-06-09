@@ -25,9 +25,9 @@ public class TokenFilter implements Filter {
         //1.获取请求路径
         String requestURI = request.getRequestURI();
 
-        //2.判断是否登录,如果存在/login，说明是登录操作，放行
-        if(requestURI.contains("/login")){
-            log.info("登录操作，放行");
+        //2.判断是否登录,如果存在/login或/reset-password或/emp/register或/emp-register，说明是登录、重置密码或注册操作，放行
+        if(requestURI.contains("/login") || requestURI.contains("/reset-password") || requestURI.contains("/emp/register") || requestURI.contains("/emp-register")){
+            log.info("登录、重置密码或注册操作，放行");
             filterChain.doFilter(request,response);
             return;
         }

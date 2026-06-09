@@ -30,12 +30,13 @@ request.interceptors.response.use(
     return response.data;
   },
   (error) => {//失败
-    if(error.response.status === 401){
+    if(error.response && error.response.status === 401){
       //提示信息
       ElMessage.error("登录超时，请重新登录！");
       //跳转到登录页面
       router.push("/login");
     }
+    return Promise.reject(error);
   }
 );
 export default request;

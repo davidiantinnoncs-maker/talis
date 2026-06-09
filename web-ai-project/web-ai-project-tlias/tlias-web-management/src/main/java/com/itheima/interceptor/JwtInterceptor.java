@@ -17,8 +17,8 @@ public class JwtInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String requestURI = request.getRequestURI();
 
-        if (requestURI.contains("/login")) {
-            log.info("登录操作，放行");
+        if (requestURI.contains("/login") || requestURI.contains("/reset-password")) {
+            log.info("登录或重置密码操作，放行");
             return true;
         }
         String token = request.getHeader("token");

@@ -19,11 +19,20 @@ export const updateApi = (emp) => request.put("/emps",emp);
 //删除
 export const deleteByIdApi = (ids) => request.delete(`/emps?ids=${ids}`)
 
-// 修改 updatePasswordApi 函数
-export const updatePasswordApi = (id, oldPassword, newPassword) => {
+// 修改 updatePasswordApi 函数 - 不需要原密码
+export const updatePasswordApi = (id, newPassword) => {
   const requestData = {
-    oldPassword: oldPassword,
     newPassword: newPassword
   };
   return request.put(`/emps/changePassword/${id}`, requestData);
+}
+
+// 重置密码（登录前）
+export const resetPasswordApi = (username, name, newPassword) => {
+  const requestData = {
+    username: username,
+    name: name,
+    newPassword: newPassword
+  };
+  return request.post('/reset-password', requestData);
 }

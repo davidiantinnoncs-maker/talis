@@ -69,12 +69,12 @@ public interface EmpMapper {
     List<Emp> list();
 
     /**
-     * 根据用户名和密码查询员工
-     * @param emp
+     * 根据用户名查询员工（用于登录验证）
+     * @param username
      * @return
      */
-    @Select("select id,username,name from emp where username = #{username} and password = #{password}")
-    Emp selectByUsernameAndPassword(Emp emp);
+    @Select("select id,username,password,name from emp where username = #{username}")
+    Emp selectByUsername(String username);
 
     /**
      * 修改密码
@@ -82,4 +82,13 @@ public interface EmpMapper {
      */
     @Update("UPDATE emp SET password = #{password}, update_time = #{updateTime} WHERE id = #{id}")
     void update(Emp emp);
+
+    /**
+     * 员工注册（新增员工，含密码）
+     * @param emp
+     */
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    @Insert("insert into emp(username, password, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time) " +
+            "values (#{username}, #{password}, #{name}, #{gender}, #{phone}, #{job}, #{salary}, #{image}, #{entryDate}, #{deptId}, #{createTime}, #{updateTime})")
+    void register(Emp emp);
 }
